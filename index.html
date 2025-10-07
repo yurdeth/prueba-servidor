@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor de Prueba GNS3: Portal Activo</title>
+    <style>
+        /* * ESTILOS CSS INCRUSTADOS
+         * Diseñado para ser moderno y llamativo
+         */
+        :root {
+            --color-principal: #007bff; /* Azul vibrante */
+            --color-secundario: #28a745; /* Verde para activo */
+            --color-fondo: #f8f9fa; /* Fondo claro */
+            --color-tarjeta: #ffffff; /* Blanco para tarjeta */
+            --color-texto: #343a40; /* Texto oscuro */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-fondo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            background-color: var(--color-tarjeta);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            color: var(--color-principal);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .estado {
+            font-size: 1.2rem;
+            color: var(--color-texto);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .indicador {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--color-secundario);
+            margin-right: 10px;
+            box-shadow: 0 0 10px var(--color-secundario);
+            animation: pulse 1.5s infinite;
+        }
+
+        p {
+            color: var(--color-texto);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .info-panel {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            font-family: 'Consolas', monospace;
+            margin-top: 20px;
+        }
+
+        .info-panel span {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-texto);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Estilos de pie de página */
+        footer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>✅ Conexión Exitosa GNS3 ✅</h1>
+    <div class="estado">
+        <div class="indicador"></div>
+        Servidor Web **ACTIVO** y Respondiendo
+    </div>
+
+    <p>¡Felicidades! Esta página está siendo servida correctamente por su servidor en el entorno GNS3. Esto confirma la conectividad de red y la funcionalidad del servicio web.</p>
+
+    <div class="info-panel">
+        <span>**Detalles de la Prueba:**</span>
+        <span>**Protocolo:** HTTP/HTTPS</span>
+        <span>**Nombre del Host:** <span id="hostname">Cargando...</span></span>
+        <span>**Hora del Servidor:** <span id="horaActual">Cargando...</span></span>
+    </div>
+
+    <footer>
+        Prueba de Servidor - GNS3 Lab &copy; <span id="anio"></span>
+    </footer>
+</div>
+
+<script>
+    //
+    // CÓDIGO JAVASCRIPT INCRUSTADO (Opcional)
+    // Agrega dinamismo mostrando la hora y el nombre del host
+    //
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. Mostrar la Hora Actual
+        function actualizarHora() {
+            const ahora = new Date();
+            const horaLocal = ahora.toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('horaActual').textContent = horaLocal;
+        }
+
+        // Actualiza la hora inmediatamente y luego cada segundo
+        actualizarHora();
+        setInterval(actualizarHora, 1000);
+
+        // 2. Mostrar el Año Actual
+        document.getElementById('anio').textContent = new Date().getFullYear();
+
+        // 3. Intentar mostrar el nombre del host (si es posible)
+        // En un entorno de servidor real, 'location.hostname' mostraría
+        // la IP o nombre de dominio usado.
+        const hostname = window.location.hostname || 'IP del Servidor';
+        document.getElementById('hostname').textContent = hostname;
+    });
+</script>
+</body>
+</html>
